@@ -1,36 +1,30 @@
 class Logement
 {
-    private protected string reference{get;set;}
-    private protected string adresse{get;set;}
-    private protected int surface{get;set;}
-    private protected double loyerBase;
-    private protected bool disponible{get;set;}
+    protected string reference;
+    protected string adresse;
+    protected int surface;
+    protected double loyerBase;
+    protected bool disponible;
 
-    //ver
-
-    //constructeur; tout attributs
-
-    public Logement (string refer, string addr, int surface, double loyerBase, bool dispo)
+    public Logement(string reference, string adresse, int surface, double loyerBase, bool disponible)
     {
-        this.reference = refer;
-        this.adresse = addr;
+        if (surface <= 0) throw new ArgumentException("La surface doit être strictement positive.");
+        if (loyerBase < 0) throw new ArgumentException("Le loyer de base ne peut pas être négatif.");
+
+        this.reference = reference;
+        this.adresse = adresse;
         this.surface = surface;
         this.loyerBase = loyerBase;
-        this.disponible = dispo;
+        this.disponible = disponible;
     }
 
-    //les méthodes
-    public void Afficher()
+    public virtual void Afficher()
     {
-        Console.WriteLine($"Réference loyer: {reference}\nAdresse: {adresse}\nSurface: {surface}\nLoyer de base: {loyerBase}\n Disponibilté: {disponible}");
-        
+        Console.WriteLine($"Réf: {reference}, Adresse: {adresse}, Surface: {surface} m², LoyerBase: {loyerBase} €, Disponible: {disponible}");
     }
-    public void CalculerLoyer()
+
+    public virtual double CalculerLoyer()
     {
-        
+        return loyerBase;
     }
-
-    
-
-    
 }
